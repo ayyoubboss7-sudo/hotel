@@ -1,172 +1,164 @@
-# 🏨 Grand Hôtel Lumière — Laravel Project
+# Hotel Management System
 
-**Design:** Art Déco Noir & Or | **Framework:** Laravel 10+ | **PHP:** 8.1+
+A web-based Hotel Management System built with **Laravel**, designed to simplify hotel operations and improve the management of daily activities.
 
----
+The application provides tools to manage room reservations, customers, employees, rooms, restaurant services, café orders, and invoices through an organized interface.
 
-## ⚡ Installation rapide
+## Features
 
-### 1. Préparer le projet Laravel
+### Room Management
+- Add, edit, and manage hotel rooms.
+- Manage room types and equipment.
+- Display room information and availability.
+
+### Reservation Management
+- Create and manage reservations.
+- Check room availability.
+- Manage reservation details and customer information.
+
+### Customer Management
+- Register and manage customers.
+- View customer information.
+- Track customer reservations.
+
+### Employee Management
+- Manage hotel employees.
+- Organize employee information.
+
+### Restaurant & Café Management
+- Manage restaurant services.
+- Handle restaurant orders.
+- Manage café orders.
+
+### Invoice Management
+- Generate and manage invoices.
+- Access invoice information.
+
+### Admin Dashboard
+- Centralized administration interface.
+- Manage hotel operations from one place.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| PHP | Backend development |
+| Laravel | Web application framework |
+| MySQL | Database management |
+| HTML5 | Page structure |
+| CSS3 | Styling |
+| JavaScript | Interactive functionality |
+| Blade | Laravel templating engine |
+| Vite | Frontend asset management |
+| Git & GitHub | Version control |
+
+## Project Structure
+
+```text
+hotel/
+├── app/
+│   ├── Http/Controllers/
+│   ├── Models/
+│   └── Helpers/
+├── bootstrap/
+├── config/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── public/
+│   ├── css/
+│   ├── images/
+│   └── js/
+├── resources/
+│   └── views/
+├── routes/
+│   └── web.php
+├── .env.example
+├── artisan
+├── composer.json
+└── package.json
+```
+
+## Installation
+
+Follow these steps to run the project locally.
+
+### 1. Clone the Repository
 
 ```bash
-composer create-project laravel/laravel hotel-lumiere
-cd hotel-lumiere
+git clone https://github.com/ayyoubboss7-sudo/hotel.git
 ```
 
-### 2. Copier les fichiers du projet
-
-Copiez tous les fichiers fournis dans votre installation Laravel :
-
-```
-app/Http/Controllers/          → Tous les controllers
-app/Models/                    → Copier les classes de Models.php dans des fichiers séparés
-resources/views/               → Toutes les vues Blade
-public/css/                    → app.css + admin.css
-public/js/                     → app.js
-routes/web.php
-database/seeders/DatabaseSeeder.php
-```
-
-### 3. Séparer les Models
-
-Créez un fichier par modèle dans `app/Models/` :
-- `TypeChambre.php`, `Utilisateur.php`, `Client.php`, `Employe.php`
-- `Chambre.php`, `Equipement.php`, `Reservation.php`
-- `ServicesExtras.php`, `ReservationExtras.php`, `Facture.php`
-- `Restaurant.php`, `Cafe.php`, `CommandeRestaurant.php`, `CommandeCafe.php`
-
-### 4. Configurer la base de données
+### 2. Navigate to the Project Directory
 
 ```bash
-# .env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=hotel_management
-DB_USERNAME=root
-DB_PASSWORD=votre_mot_de_passe
+cd hotel
 ```
 
-### 5. Créer la base de données et importer le schéma
+### 3. Install PHP Dependencies
 
 ```bash
-mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS hotel_management;"
-mysql -u root -p hotel_management < hotel_schema.sql
+composer install
 ```
 
-### 6. Configurer l'authentification
-
-Dans `config/auth.php`, modifier le guard par défaut :
-```php
-'providers' => [
-    'users' => [
-        'driver' => 'eloquent',
-        'model'  => App\Models\Utilisateur::class,
-    ],
-],
-```
-
-### 7. Enregistrer le middleware Admin
-
-Dans `app/Http/Kernel.php`, ajouter dans `$routeMiddleware` :
-```php
-'admin' => \App\Http\Middleware\AdminMiddleware::class,
-```
-
-### 8. Lancer les seeders
+### 4. Install Frontend Dependencies
 
 ```bash
-php artisan db:seed
+npm install
 ```
 
-### 9. Démarrer l'application
+### 5. Configure Environment Variables
+
+Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+Configure your database credentials in the `.env` file.
+
+### 6. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 7. Run Database Migrations
+
+```bash
+php artisan migrate
+```
+
+### 8. Build Frontend Assets
+
+```bash
+npm run build
+```
+
+### 9. Start the Development Server
 
 ```bash
 php artisan serve
 ```
 
-Ouvrir : **http://localhost:8000**
+Open your browser and visit:
 
----
-
-## 🔑 Comptes par défaut
-
-| Rôle          | Identifiant | Mot de passe |
-|---------------|-------------|--------------|
-| Admin         | `admin`     | `admin123`   |
-| Réceptionniste| `reception` | `hotel2024`  |
-
----
-
-## 📁 Structure des vues
-
-```
-resources/views/
-├── layouts/
-│   ├── app.blade.php          ← Layout principal (public)
-│   └── admin.blade.php        ← Layout admin (sidebar)
-├── home/
-│   └── index.blade.php        ← Page d'accueil
-├── rooms/
-│   ├── index.blade.php        ← Liste des chambres
-│   └── show.blade.php         ← Détail chambre
-├── restaurant/
-│   └── index.blade.php        ← Menu restaurant + café
-├── reservations/
-│   ├── create.blade.php       ← Formulaire réservation
-│   └── index.blade.php        ← Mes réservations
-├── auth/
-│   ├── login.blade.php
-│   └── register.blade.php
-├── dashboard.blade.php        ← Espace client
-└── admin/
-    ├── dashboard.blade.php    ← Tableau de bord admin
-    ├── chambres/
-    │   ├── index.blade.php
-    │   ├── create.blade.php
-    │   └── edit.blade.php
-    ├── reservations/
-    │   ├── index.blade.php
-    │   └── show.blade.php
-    └── clients/
-        ├── index.blade.php
-        └── show.blade.php
+```text
+http://127.0.0.1:8000
 ```
 
-## 🎨 Design System
+## Screenshots
 
-- **Palette:** Noir profond (#0d0c09) + Or (#c9a84c)
-- **Typographie:** Cormorant Garamond (serif élégant) + Jost (sans-serif moderne)
-- **Animations:** Fade-up au scroll, hover effects, particles hero
-- **Texture:** Grain overlay pour profondeur photographique
-- **Admin Panel:** Sidebar fixe avec navigation hiérarchique
+Screenshots of the application will be added here.
 
----
+## Author
 
-## 📋 Fonctionnalités incluses
+**Ayyoub El-Araby**
 
-### 🌐 Site Public
-- Page d'accueil avec hero animé, stats, chambres featured
-- Catalogue de chambres avec filtres par type
-- Détail chambre avec équipements
-- Formulaire de réservation avec calcul en temps réel
-- Menu restaurant par catégorie (Entrée/Plat/Dessert/Boisson)
-- Café & Bar avec carte complète
-- Connexion & inscription client
+Junior Web Developer
 
-### 👤 Espace Client
-- Dashboard avec historique des réservations
-- Annulation de réservation
-- Profil et points fidélité
+- GitHub: [ayyoubboss7-sudo](https://github.com/ayyoubboss7-sudo)
 
-### 🔧 Panel Admin
-- Tableau de bord avec KPIs (chambres, réservations, revenus, clients)
-- Gestion CRUD des chambres avec équipements
-- Gestion des réservations (confirmer/annuler, génération facture auto)
-- Répertoire clients avec historique
-- Suivi des commandes restaurant en temps réel
-- Gestion des employés
+## License
 
----
-
-*Grand Hôtel Lumière — Système de gestion hôtelière*
+This project is developed for educational and portfolio purposes.
