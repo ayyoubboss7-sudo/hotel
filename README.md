@@ -7,50 +7,57 @@ The application provides tools to manage room reservations, customers, employees
 ## Features
 
 ### Room Management
+
 - Add, edit, and manage hotel rooms.
 - Manage room types and equipment.
 - Display room information and availability.
 
 ### Reservation Management
+
 - Create and manage reservations.
 - Check room availability.
 - Manage reservation details and customer information.
 
 ### Customer Management
+
 - Register and manage customers.
 - View customer information.
 - Track customer reservations.
 
 ### Employee Management
+
 - Manage hotel employees.
 - Organize employee information.
 
 ### Restaurant & Café Management
+
 - Manage restaurant services.
 - Handle restaurant orders.
 - Manage café orders.
 
 ### Invoice Management
+
 - Generate and manage invoices.
 - Access invoice information.
 
 ### Admin Dashboard
+
 - Centralized administration interface.
 - Manage hotel operations from one place.
 
 ## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| PHP | Backend development |
-| Laravel | Web application framework |
-| MySQL | Database management |
-| HTML5 | Page structure |
-| CSS3 | Styling |
-| JavaScript | Interactive functionality |
-| Blade | Laravel templating engine |
-| Vite | Frontend asset management |
-| Git & GitHub | Version control |
+| Technology   | Purpose                   |
+| ------------ | ------------------------- |
+| PHP          | Backend development       |
+| Laravel      | Web application framework |
+| MySQL        | Database management       |
+| HTML5        | Page structure            |
+| CSS3         | Styling                   |
+| JavaScript   | Interactive functionality |
+| Blade        | Laravel templating engine |
+| Vite         | Frontend asset management |
+| Git & GitHub | Version control           |
 
 ## Project Structure
 
@@ -155,10 +162,26 @@ Screenshots of the application will be added here.
 
 **Ayyoub El-Araby**
 
-Junior Web Developer
+Web Developer
 
 - GitHub: [ayyoubboss7-sudo](https://github.com/ayyoubboss7-sudo)
 
 ## License
 
 This project is developed for educational and portfolio purposes.
+
+## Screenshots
+
+### Home Page
+
+![Home page](screenshots/home.png)
+
+### Rooms Page
+
+![Rooms Page](screenshots/chambre.png)
+
+### Reservations Page
+
+![contact Page](screenshots/contact.png)
+
+
