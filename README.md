@@ -174,14 +174,12 @@ This project is developed for educational and portfolio purposes.
 
 ### Home Page
 
-![Home page](screenshots/home.png)
+![Home Page](public/images/screenshots/home.png)
 
 ### Rooms Page
 
-![Rooms Page](screenshots/chambre.png)
+![Rooms Page](public/images/screenshots/chambre.png)
 
-### Reservations Page
+### Contact Page
 
-![contact Page](screenshots/contact.png)
-
-
+![Contact Page](public/images/screenshots/contact.png)
